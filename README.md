@@ -1,11 +1,8 @@
 ﻿# Navjivan
 
-> **National Winner — Smart India Hackathon 2025**  
-> Secured 1st place nationwide among 10,000+ participating teams (Organized by Ministry of Education's Innovation Cell & AICTE, Government of India).
-
 Navjivan is a full-stack mobile platform built to assist individuals in clinical smoking cessation and habit recovery. It combines validated clinical dependence questionnaires, real-time trigger geofencing, emergency craving de-escalation tools, community accountability, and AI-driven cessation recommendations.
 
-**Repository:** [github.com/AdityaMani-2003/navjivan-sih-project](https://github.com/AdityaMani-2003/navjivan-sih-project)
+**Repository:** https://github.com/harshupadhyay7/Navjivan
 
 ---
 
@@ -108,7 +105,7 @@ POST /api/v1/ai/chat                # Health cessation AI chat query
 ## Project Structure
 
 ```
-navjivan-sih-project/
+navjivan-project/
 ├── lastpuff-backend/
 │   └── express-app/
 │       ├── config/               # Database connection (connectDB.js)
@@ -167,15 +164,3 @@ npx expo start
 ```
 Scan the displayed QR code with the Expo Go app on your Android or iOS phone to run the mobile client.
 
----
-
-## Hackathon Verification
-- **Competition:** Smart India Hackathon (SIH) 2025
-- **Category:** Software Edition
-- **Organizers:** Ministry of Education & All India Council for Technical Education (AICTE)
-- **Result:** **1st Rank Nationally** among 10,000+ participating teams across India.
-
----
-
-## License
-MIT

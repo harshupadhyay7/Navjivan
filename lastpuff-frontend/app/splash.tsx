@@ -1,3 +1,4 @@
+
 import React, { useEffect } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import Animated, {
@@ -12,7 +13,7 @@ import { useRouter } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useAuth } from '../context/AuthContext';
-import { COLORS, TYPOGRAPHY, SPACING, RADIUS, SHADOWS } from '../constants/theme';
+import { COLORS, SPACING, RADIUS, SHADOWS } from '../constants/theme';
 
 export default function SplashScreen() {
   const router = useRouter();
@@ -22,42 +23,65 @@ export default function SplashScreen() {
   const logoOpacity = useSharedValue(0);
   const textOpacity = useSharedValue(0);
   const textTranslateY = useSharedValue(20);
-  const badgeOpacity = useSharedValue(0);
 
   useEffect(() => {
-    // 1. Logo pop and pulse
-    logoOpacity.value = withTiming(1, { duration: 600, easing: Easing.out(Easing.cubic) });
+    logoOpacity.value = withTiming(1, {
+      duration: 600,
+      easing: Easing.out(Easing.cubic),
+    });
+
     logoScale.value = withSequence(
-      withTiming(1.1, { duration: 500, easing: Easing.out(Easing.cubic) }),
-      withTiming(1.0, { duration: 400, easing: Easing.inOut(Easing.ease) })
+      withTiming(1.1, {
+        duration: 500,
+        easing: Easing.out(Easing.cubic),
+      }),
+      withTiming(1.0, {
+        duration: 400,
+        easing: Easing.inOut(Easing.ease),
+      })
     );
 
-    // 2. Text slide in
-    textOpacity.value = withDelay(400, withTiming(1, { duration: 600 }));
-    textTranslateY.value = withDelay(400, withTiming(0, { duration: 600, easing: Easing.out(Easing.cubic) }));
+    textOpacity.value = withDelay(
+      400,
+      withTiming(1, { duration: 600 })
+    );
 
-    // 3. Footer badge fade in
-    badgeOpacity.value = withDelay(800, withTiming(1, { duration: 500 }));
+    textTranslateY.value = withDelay(
+      400,
+      withTiming(0, {
+        duration: 600,
+        easing: Easing.out(Easing.cubic),
+      })
+    );
 
     const timer = setTimeout(async () => {
       if (loading) return;
 
-      const storedOnboarding = await AsyncStorage.getItem('onboarding_complete');
-      const onboardingComplete = typeof user?.onboardingComplete === 'boolean'
-        ? user.onboardingComplete
-        : storedOnboarding === 'true';
+      const storedOnboarding = await AsyncStorage.getItem(
+        'onboarding_complete'
+      );
+
+      const onboardingComplete =
+        typeof user?.onboardingComplete === 'boolean'
+          ? user.onboardingComplete
+          : storedOnboarding === 'true';
 
       if (!token) {
         router.replace('/auth/login');
       } else if (!onboardingComplete) {
-        const nextOnboardingRoute = user?.userType === 'smoker'
-          ? '/onboarding/smoker-questionnaire'
-          : user?.userType === 'non-smoker'
-            ? '/onboarding/fitness-questionnaire'
-            : '/onboarding/smoking-status';
+        const nextOnboardingRoute =
+          user?.userType === 'smoker'
+            ? '/onboarding/smoker-questionnaire'
+            : user?.userType === 'non-smoker'
+              ? '/onboarding/fitness-questionnaire'
+              : '/onboarding/smoking-status';
+
         router.replace(nextOnboardingRoute as any);
       } else {
-        await AsyncStorage.setItem('onboarding_complete', 'true');
+        await AsyncStorage.setItem(
+          'onboarding_complete',
+          'true'
+        );
         router.replace('/(tabs)');
       }
     }, 1800);
@@ -75,10 +99,6 @@ export default function SplashScreen() {
     transform: [{ translateY: textTranslateY.value }],
   }));
 
-  const badgeAnimatedStyle = useAnimatedStyle(() => ({
-    opacity: badgeOpacity.value,
-  }));
-
   return (
     <View style={styles.container}>
       <LinearGradient
@@ -86,7 +106,9 @@ export default function SplashScreen() {
         style={StyleSheet.absoluteFill}
       />
 
-      <Animated.View style={[styles.brandContainer, logoAnimatedStyle]}>
+      <Animated.View
+        style={[styles.brandContainer, logoAnimatedStyle]}
+      >
         <LinearGradient
           colors={COLORS.gradientPrimary}
           start={{ x: 0, y: 0 }}
@@ -97,19 +119,23 @@ export default function SplashScreen() {
         </LinearGradient>
       </Animated.View>
 
-      <Animated.View style={[styles.textContainer, textAnimatedStyle]}>
+      <Animated.View
+        style={[styles.textContainer, textAnimatedStyle]}
+      >
         <Text style={styles.appName}>
           Navjivan <Text style={styles.appSubName}>× LastPuff</Text>
         </Text>
-        <Text style={styles.tagline}>Break Free • Reclaim Vitality • Live Empowered</Text>
+
+        <Text style={styles.tagline}>
+          Break Free • Reclaim Vitality • Live Empowered
+        </Text>
       </Animated.View>
 
-      <Animated.View style={[styles.footer, badgeAnimatedStyle]}>
-        <View style={styles.badgeWrapper}>
-          <Text style={styles.sihBadge}>SMART INDIA HACKATHON 2025</Text>
-          <Text style={styles.versionText}>Production SaaS Edition</Text>
-        </View>
-      </Animated.View>
+      <View style={styles.footer}>
+        <Text style={styles.versionText}>
+          Your Journey to a Better Life
+        </Text>
+      </View>
     </View>
   );
 }
@@ -168,25 +194,9 @@ const styles = StyleSheet.create({
     bottom: 48,
     alignItems: 'center',
   },
-  badgeWrapper: {
-    backgroundColor: 'rgba(255, 255, 255, 0.04)',
-    borderWidth: 1,
-    borderColor: COLORS.surfaceBorder,
-    borderRadius: RADIUS.full,
-    paddingHorizontal: SPACING.md,
-    paddingVertical: SPACING.xs + 2,
-    alignItems: 'center',
-  },
-  sihBadge: {
-    color: COLORS.primary,
-    fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 1.2,
-  },
   versionText: {
     color: COLORS.textMuted,
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '500',
-    marginTop: 2,
   },
 });
